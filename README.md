@@ -10,6 +10,10 @@
 | **Methods** | Balance checks, OLS with event fixed effects, clustered standard errors, interaction tests, randomization inference, power analysis |
 | **Tools** | Python (pandas, statsmodels, SciPy, matplotlib), Qualtrics |
 
+## My role
+
+This was a four-person team project. I created the six posters and ran the Python analysis: balance checks, regressions, and power analysis.
+
 ## The question
 
 BU's Center for Career Development promotes a lot of events, and students see a lot of posters. Humor might help a poster stand out. It might also make a serious event look less credible. We tested it instead of guessing.
@@ -84,4 +88,4 @@ results/survey/             real results: tables and charts
 
 ## Credits
 
-Team project by four students for BA 572 (Business Experiments) at Boston University, Fall 2026. Claude helped with the code and this write-up.
+Team project by four students for BA 572 (Business Experiments) at Boston University, Fall 2026. I used Claude to help with the posters, the code, and this write-up.
