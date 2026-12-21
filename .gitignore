@@ -2,6 +2,9 @@
 data/*.csv
 *.xlsx
 
+# Output from the fake data
+results/sample/
+
 __pycache__/
 .ipynb_checkpoints/
 .venv/

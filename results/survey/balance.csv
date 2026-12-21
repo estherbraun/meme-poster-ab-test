@@ -1,0 +1,10 @@
+trait,control,meme,p
+First-year or sophomore,0.344,0.344,1.0
+Senior,0.531,0.469,0.624
+Looking for a job or internship,0.781,0.625,0.177
+Has visited a career center,0.438,0.406,0.804
+Has attended a career-center event,0.312,0.406,0.442
+Uses school as a career resource,0.719,0.594,0.3
+Uses social media,0.625,0.531,0.456
+Uses career websites or blogs,0.688,0.781,0.404
+Uses family or friends,0.906,0.75,0.101

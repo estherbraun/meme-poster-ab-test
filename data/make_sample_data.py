@@ -10,7 +10,7 @@ import pandas as pd
 
 rng = np.random.default_rng(0)
 N = 64
-RESOURCES = ["My school", "Social Media", "Formal career websites", "Family or friends"]
+RESOURCES = ["My school", "Social Media", "Formal career websites", "Family or friends", "Youtube"]
 
 arm = rng.permutation(["control"] * (N // 2) + ["treatment"] * (N // 2))
 data = {

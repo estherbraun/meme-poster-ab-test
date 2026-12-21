@@ -2,7 +2,7 @@
 
 **We tested whether meme-style posters make students more interested in career events than plain, brand-standard posters. Across all three events, we found no clear lift. But the memes raised ratings for one event, a stress-relief drop-in, by 1.62 points on a 0–10 scale (p = 0.005).**
 
-![Average rating by event and poster style, and the meme effect for each event](images/effect_by_event.png)
+![Effect of the meme poster on ratings for each event, with 95% confidence intervals](results/survey/effect_by_event.png)
 
 | At a glance | |
 |---|---|
@@ -22,7 +22,7 @@ BU's Center for Career Development promotes a lot of events, and students see a 
 - The event name, date, time, and location stayed the same. Only the design and wording changed.
 - Students rated each event from 0 to 10 on interest, relevance to their career goals, and likelihood of attending. Our main score is the average of the three.
 
-**Did randomization work?** Yes, as far as we can tell. The two groups did not differ significantly on any of nine background traits (joint test p = 0.33).
+**Did randomization work?** Yes, as far as we can tell. The two groups did not differ significantly on any of nine background traits (joint test p = 0.33). One gap we checked separately: five students in the meme group listed YouTube as a career resource, and none did in the plain group (p = 0.053).
 
 ## What we found
 
@@ -30,12 +30,12 @@ BU's Center for Career Development promotes a lot of events, and students see a 
 |---|---|---|---|---|
 | **Stress relief** | 3.70 | 5.32 | **+1.62** | **0.005** |
 | Summer planning | 5.49 | 4.82 | −0.67 | 0.35 |
-| Funded internship | 5.7 | 6.0 | +0.29 | 0.69 |
+| Funded internship | 5.71 | 6.00 | +0.29 | 0.69 |
 | **All events** | 4.97 | 5.38 | +0.42 | 0.43 |
 
 1. **The average hid the real story.** Overall, the lift was small and could easily be chance. But the effect was different across events (p = 0.010).
 2. **The stress-relief gain came mostly from relevance**, which rose from 2.66 to 5.06.
-3. **The result holds up to a stricter test.** Checking three events gives luck three chances, so we used a Bonferroni cutoff of 0.017. The stress-relief result (0.005) still passes.
+3. **The result holds up to a stricter test.** Checking three events gives luck three chances, so we used a Bonferroni cutoff of 0.017. The stress-relief result (0.005) still passes. It also holds when we leave out the five YouTube users (+1.51, p = 0.015).
 
 ## What we recommended
 
@@ -52,7 +52,7 @@ BU's Center for Career Development promotes a lot of events, and students see a 
 
 If we did it again, we would run the power analysis before collecting data, not after.
 
-![Power curve showing the smallest effect the experiment could detect](images/power.png)
+![Power curve showing the smallest effect the experiment could detect](results/survey/power.png)
 
 ## How the analysis works
 
@@ -72,13 +72,14 @@ python analysis/analyze.py data/sample.csv
 python analysis/figures.py data/sample.csv
 ```
 
-Student responses are private, so this repo includes a script that makes **fake** data in the same format. The code will run, but it won't reproduce the numbers above.
+Student responses are private, so this repo includes a script that makes **fake** data in the same format. The code will run, but it won't reproduce the numbers above. The real group-level results are in [`results/survey`](results/survey).
 
 ```
 analysis/analyze.py         balance checks, models, power
 analysis/figures.py         charts
 data/make_sample_data.py    fake data generator
 data/README.md              what each column means
+results/survey/             real results: tables and charts
 ```
 
 ## Credits

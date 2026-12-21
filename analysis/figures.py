@@ -25,7 +25,8 @@ def by_event_chart(by_event, p_interaction, out):
         ax.plot([r.ci_low, r.ci_high], [y, y], color=color, lw=2.5)
         ax.plot(r.effect, y, "o", color=color, ms=9)
         ax.annotate(f"{r.effect:+.2f} (p = {r.p:.3f})", (r.effect, y), xytext=(0, 10),
-                    textcoords="offset points", ha="center", color=color)
+                    textcoords="offset points", ha="center", color=color,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
     ax.set(yticks=range(len(d)), yticklabels=d.index, ylim=(-0.5, len(d) - 0.4),
            xlabel="Effect of the meme poster on the 0-10 rating (95% CI)")
     ax.set_title(f"Meme effect by event (difference across events: p = {p_interaction:.3f})",
@@ -55,8 +56,8 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     results, _, by_event, _ = run(sys.argv[1])
-    out = Path("results")
-    out.mkdir(exist_ok=True)
+    out = Path("results") / Path(sys.argv[1]).stem
+    out.mkdir(parents=True, exist_ok=True)
     by_event_chart(by_event, results["event_interaction_p"], out)
     power_chart(results["power"], results["average_effect"]["index"]["effect"],
                 results["per_arm"]["treatment"], out)

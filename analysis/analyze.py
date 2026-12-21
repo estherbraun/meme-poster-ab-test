@@ -1,7 +1,7 @@
 """Do meme posters work? Full analysis of the poster experiment.
 
 Usage:  python analysis/analyze.py data/survey.csv
-Output: results/results.json, results/balance.csv, results/effects_by_event.csv
+Output: results/survey/ (or results/sample/ for the fake data)
 """
 import json
 import sys
@@ -47,6 +47,7 @@ def load(path):
         res_social=res.str.contains("Social Media").astype(int),
         res_web=res.str.contains("Formal career").astype(int),
         res_family=res.str.contains("Family").astype(int),
+        res_youtube=res.str.contains("Youtube").astype(int),
     )
 
 
@@ -63,7 +64,7 @@ def to_long(df):
     long["index"] = long[["interest", "relevance", "likely"]].mean(axis=1)
     if long.isna().any().any():
         raise ValueError("Some ratings are missing")
-    return long.merge(df[["student", "meme", *TRAITS]], on="student")
+    return long.merge(df[["student", "meme", "res_youtube", *TRAITS]], on="student")
 
 
 def clustered_ols(formula, data):
@@ -127,6 +128,10 @@ def run(path):
              **effect(smf.ols(f"{o} ~ meme", long[long.event == ev]).fit(cov_type="HC2")))
         for ev in EVENTS for o in OUTCOMES])
 
+    # 4. Only meme-group students listed YouTube as a resource. Does dropping them matter?
+    no_youtube = long[(long.event == "Stress relief") & (long.res_youtube == 0)]
+    robust = effect(smf.ols("index ~ meme", no_youtube).fit(cov_type="HC2"))
+
     table, joint_p = balance(df)
     results = dict(
         students=len(df), ratings=len(long),
@@ -137,6 +142,7 @@ def run(path):
         randomization_inference_p=randomization_p(
             per_student["index"].to_numpy(), per_student["meme"].to_numpy()),
         event_interaction_p=float(joint.pvalue),
+        stress_relief_without_youtube_users=robust,
         power=power(per_student["index"].std(), int(df.meme.sum()), average["index"]["effect"]),
     )
     return results, table, by_event, long
@@ -146,8 +152,8 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     results, table, by_event, _ = run(sys.argv[1])
-    out = Path("results")
-    out.mkdir(exist_ok=True)
+    out = Path("results") / Path(sys.argv[1]).stem
+    out.mkdir(parents=True, exist_ok=True)
     (out / "results.json").write_text(json.dumps(results, indent=2))
     table.round(3).to_csv(out / "balance.csv", index=False)
     by_event.round(3).to_csv(out / "effects_by_event.csv", index=False)
